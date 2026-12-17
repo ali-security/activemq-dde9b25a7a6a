@@ -42,6 +42,7 @@ import org.apache.activemq.transport.TransportFactorySupport;
 import org.apache.activemq.transport.TransportServer;
 import org.apache.activemq.transport.discovery.DiscoveryAgent;
 import org.apache.activemq.transport.discovery.DiscoveryAgentFactory;
+import org.apache.activemq.transport.nio.HandshakeUpdatingSSLContext;
 import org.apache.activemq.util.ServiceStopper;
 import org.apache.activemq.util.ServiceSupport;
 import org.slf4j.Logger;
@@ -216,6 +217,7 @@ public class TransportConnector implements Connector, BrokerServiceAware {
             public void onAccept(final Transport transport) {
                 final String remoteHost = transport.getRemoteAddress();
                 try {
+                    HandshakeUpdatingSSLContext.install(transport);
                     brokerService.getTaskRunnerFactory().execute(new Runnable() {
                         @Override
                         public void run() {
