@@ -48,6 +48,7 @@ import org.apache.activemq.state.ProducerState;
 import org.apache.activemq.usage.SystemUsage;
 import org.apache.activemq.util.IdGenerator;
 import org.apache.activemq.util.LongSequenceGenerator;
+import org.apache.activemq.util.MarshallingValidationSupport;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 /**
@@ -96,6 +97,8 @@ public class StatisticsBroker extends BrokerFilter {
         ActiveMQDestination msgDest = messageSend.getDestination();
         ActiveMQDestination replyTo = messageSend.getReplyTo();
         if ((replyTo != null) && (msgDest.getPhysicalName().startsWith(STATS_PREFIX))) {
+            // validate the declared sizes before the properties are unmarshalled
+            MarshallingValidationSupport.validateInboundProperties(messageSend);
             String physicalName = msgDest.getPhysicalName();
             boolean destStats = physicalName.startsWith(STATS_DESTINATION_PREFIX);
             boolean brokerStats = physicalName.startsWith(STATS_BROKER_PREFIX);
